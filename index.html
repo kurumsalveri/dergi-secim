@@ -151,7 +151,10 @@ $("src").innerHTML=`<p><b>Q değeri.</b> ${CS?"Scopus CiteScore 2025 yüzdeliği
 <p><b>Scopus kapsamı.</b> SCImago listesinde "discontinued" (taraması durdurulmuş) olarak geçen ${N(nd)} dergi ile kaydı 2023 veya öncesinde biten dergiler uyarıyla gösterilir. Yayın göndermeden önce bu dergilerin durumunu Scopus sayfasından kontrol edin.</p>
 <p><b>Kaynaklar.</b> Clarivate, Web of Science Core Collection ve Journal Citation Reports 2025. ${CS?"Elsevier, Scopus CiteScore 2025.":"SCImago, (t.y.). SJR – SCImago Journal &amp; Country Rank, scimagojr.com, Aralık 2026."} Ticari olmayan, bilgilendirme amaçlı bir araçtır. Göndermeden önce derginin güncel dizin durumunu bağlantılardan doğrulayın.</p>`;
 
-function best(j){const a=j.r[12];if(!a||!a.length)return null;const sel=S.f.flatMap(k=>OK[k].s);let c=sel.length?a.filter(x=>sel.includes(x[0])):a;if(!c.length)c=a;const pr=x=>{const g=sg[x[0]];return(j.r[5]||[]).some(w=>wg[w]==g)?0:/\(genel\)/.test(g.tr)?2:1};return c.slice().sort((x,m)=>(PC?m[1]-x[1]:x[2]-m[2])||pr(x)-pr(m))[0]}
+// Alan ya da arama seçilmemişken liste, aynı Q içinde mühendislik fakültesi alanlarıyla başlar (mimarlık ve medya teknolojisi hariç)
+const MS=new Set(D.sf.map((f,i)=>/^(15|17|22)/.test(f[2])&&!/^(2214|2216)$/.test(f[2])?i:-1)),MW=new Set(D.wc.map((f,i)=>/^(ENGINEERING|COMPUTER SCIENCE|AUTOMATION|ROBOTICS|TELECOMMUNICATIONS|CONSTRUCTION|MECHANICS$|TRANSPORTATION SCIENCE)/.test(f[0])?i:-1));
+const ilk=()=>!S.f.length&&!S.t&&!S.mine;
+function best(j){const a=j.r[12];if(!a||!a.length)return null;const sel=S.f.flatMap(k=>OK[k].s);let c=sel.length?a.filter(x=>sel.includes(x[0])):a;if(!c.length)c=a;const pr=x=>{const g=sg[x[0]];return(j.r[5]||[]).some(w=>wg[w]==g)?0:/\(genel\)/.test(g.tr)?2:1};const w=j.r[5]||[],e=ilk()&&(!w.length||w.some(i=>MW.has(i)))?x=>MS.has(x[0])?0:1:()=>1,o=c.slice().sort((x,m)=>(PC?m[1]-x[1]:x[2]-m[2])||e(x)-e(m)||pr(x)-pr(m))[0];j.m=ilk()&&e(o)==0?1:0;return o}
 function base(j){const r=j.r;if(S.mine)return mine.has(id(r));
  if(S.f.length&&!S.f.some(k=>j.g.has(OK[k])))return false;
  if(S.t&&!F(S.t).split(/\s+/).every(w=>j.h.includes(w)))return false;return true}
@@ -162,10 +165,10 @@ const col={q:v=>"cq cq"+(v||1),x:()=>"cw",d:v=>v=="b"?"cb":v=="w"?"cw":"cs",o:()
 const on={q:v=>S.q.has(v),x:v=>S.x.has(v),d:v=>S.d==v,o:()=>S.o};
 const CO=new Intl.Collator("en",{sensitivity:"base"}),val=j=>[j.b?-j.b[2]:-9,j.b&&j.b[1]!=null?j.b[1]:-1,j.r[8]??j.r[9]??-1];
 let R=[];
-function run(){const P=J.filter(base);P.forEach(j=>j.b=best(j));
+function run(){const P=J.filter(base);P.forEach(j=>{j.m=0;j.b=best(j)});
  for(const k in B){const X=P.filter(j=>Object.keys(T).every(t=>t==k||T[t](j)));document.querySelector(`.tg[data-k=${k}]`).innerHTML=B[k].map(([v,l])=>`<button class="${col[k](v)}" data-v="${v}" aria-pressed="${on[k](v)}">${l}<small>${N(X.reduce((a,j)=>a+(hit[k](j,v)?1:0),0))}</small></button>`).join("")}
  R=P.filter(j=>Object.values(T).every(t=>t(j)));
- R.sort(S.so=="a"?(a,b)=>CO.compare(a.r[0],b.r[0]):(a,b)=>{const x=val(a),y=val(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]||CO.compare(a.r[0],b.r[0])});
+ R.sort(S.so=="a"?(a,b)=>CO.compare(a.r[0],b.r[0]):(a,b)=>{const x=val(a),y=val(b);return y[0]-x[0]||(b.m||0)-(a.m||0)||y[1]-x[1]||y[2]-x[2]||CO.compare(a.r[0],b.r[0])});
  $("cnt").textContent=S.mine?`Listemde ${N(R.length)} dergi`:`${N(R.length)} dergi`;$("mine").textContent=`Listem (${mine.size})`;$("mine").setAttribute("aria-pressed",S.mine);$("copy").hidden=!S.mine||!mine.size;
  $("sel").innerHTML=S.f.map(k=>`<button data-k="${k}" title="Kaldır">${E(OK[k].tr)} ✕</button>`).join("")+(S.f.length||S.t||S.q.size||S.x.size||S.d||S.o?`<button class="x" data-k="">Tümünü temizle</button>`:"");
  draw();save()}

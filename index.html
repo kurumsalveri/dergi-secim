@@ -128,7 +128,8 @@ if(!D){$("lede").textContent="Dergi verisi yüklenemedi. Sayfayı yenileyin.";re
 const F=s=>s.replace(/[İIı]/g,"i").toLowerCase().replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ç/g,"c").normalize("NFKD").replace(/[\u0300-\u036f]/g,"");
 const IX=["SCIE","SSCI","AHCI","ESCI"],PG=50;
 // j: 0 ad,1 issn,2 eissn,3 yayınevi,4 dizin bit,5 wos kat,6 kısaltma,7 kaynak id,8 CiteScore,9 SJR,10 SNIP,11 OA,12 [[alan,yüzdelik,Q,sıra,toplam]]
-let nd=0;D.j.forEach(r=>{if(/\s*\(discontinued\)\s*$/i.test(r[0])){r[0]=r[0].replace(/\s*\(discontinued\)\s*$/i,"");r[15]=1;nd++}});
+const dc=document.createElement("textarea"),UN=s=>/&#?\w+;/.test(s)?(dc.innerHTML=s,dc.value):s;D.p=D.p.map(UN);
+let nd=0;D.j.forEach(r=>{r[0]=UN(r[0]);if(/\s*\(discontinued\)\s*$/i.test(r[0])){r[0]=r[0].replace(/\s*\(discontinued\)\s*$/i,"");r[15]=1;nd++}});
 const J=D.j.map((r,i)=>({i,r,w:r[13]||0,s:r[7]?1:0,h:F(r[0]+" "+r[1]+" "+r[2]+" "+r[1].replace("-","")+" "+r[2].replace("-","")+" "+(D.p[r[3]]||""))}));
 D.sf.forEach(f=>f[1]=f[1].replace("(diğer)","(genel)"));
 // Aynı alanın iki veri tabanındaki adlarını tek seçenekte birleştirir (WoS kategorisi = Scopus alan kodları)

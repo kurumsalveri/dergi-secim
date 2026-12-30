@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F5F8;--panel:#fff;--ink:#18202E;--muted:#566072;--line:#DCE1E8;--brand:#1E4A8C;--brand2:#3A5F96;--soft:#E9EFF8;
---q1:#1B7F45;--q2:#8A6A00;--q3:#B4540A;--q4:#B3261E;--q1b:#DDF2E5;--q2b:#FBF0C9;--q3b:#FDE6D3;--q4b:#FBE0DE;--hl:rgba(30,74,140,.05);box-sizing:border-box}
+--q1:#1B7F45;--q2:#8A6A00;--q3:#B4540A;--q4:#B3261E;--q1b:#DDF2E5;--q2b:#FBF0C9;--q3b:#FDE6D3;--q4b:#FBE0DE;--hl:rgba(30,74,140,.05);--wos:#5E33BF;--wosf:#5E33BF;--wosb:#F0EAFB;--sco:#B84700;--scof:#C94F00;--scob:#FDEDE0;--scol:#F07D21;box-sizing:border-box}
 :root[data-theme=dark]{--bg:#11161F;--panel:#19202B;--ink:#E7EBF1;--muted:#A3ADBD;--line:#2C3544;--brand:#8DB8F0;--brand2:#A9C4E8;--soft:#22304A;
---q1:#7FDDA5;--q2:#F1D36B;--q3:#F7B27C;--q4:#F5A09A;--q1b:#173B28;--q2b:#3D3410;--q3b:#432A15;--q4b:#45201E;--hl:rgba(141,184,240,.07)}
+--q1:#7FDDA5;--q2:#F1D36B;--q3:#F7B27C;--q4:#F5A09A;--q1b:#173B28;--q2b:#3D3410;--q3b:#432A15;--q4b:#45201E;--hl:rgba(141,184,240,.07);--wos:#C2ABF7;--wosf:#6B42CC;--wosb:#2B2147;--sco:#FFAE73;--scof:#C94F00;--scob:#40250F;--scol:#F07D21}
 *{box-sizing:inherit}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,"Segoe UI",sans-serif}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 20px 80px}
@@ -45,26 +45,38 @@ label.t,.t{display:block;font-weight:600;margin:0 0 6px}
 .tg button{border:1.5px solid var(--line);background:var(--panel);border-radius:5px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:14px}
 .tg button small{font-weight:400;color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
 .tg button[aria-pressed=true]{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.tg .cw{border-color:var(--wos);color:var(--wos);background:var(--wosb)}.tg .cs{border-color:var(--scol);color:var(--sco);background:var(--scob)}
+.tg .cw small,.tg .cs small,.tg .cq small,.tg .cb small{color:inherit;opacity:.85}
+.tg .cw[aria-pressed=true]{background:var(--wosf);border-color:var(--wosf);color:#fff}.tg .cs[aria-pressed=true]{background:var(--scof);border-color:var(--scof);color:#fff}
+.tg .cb{border-color:var(--wos) var(--scol) var(--scol) var(--wos);background:linear-gradient(100deg,var(--wosb) 50%,var(--scob) 50%);color:var(--ink)}
+.tg .cb[aria-pressed=true]{background:linear-gradient(100deg,var(--wosf) 50%,var(--scof) 50%);border-color:var(--wosf) var(--scof) var(--scof) var(--wosf);color:#fff}
+.tg .cq{border-color:currentColor}.tg .cq1{color:var(--q1);background:var(--q1b)}.tg .cq2{color:var(--q2);background:var(--q2b)}.tg .cq3{color:var(--q3);background:var(--q3b)}.tg .cq4{color:var(--q4);background:var(--q4b)}
+.tg .cq[aria-pressed=true]{color:#fff}.tg .cq1[aria-pressed=true]{background:#1B7F45;border-color:#1B7F45}.tg .cq2[aria-pressed=true]{background:#8A6A00;border-color:#8A6A00}.tg .cq3[aria-pressed=true]{background:#B4540A;border-color:#B4540A}.tg .cq4[aria-pressed=true]{background:#B3261E;border-color:#B3261E}
+.lk{display:inline-block;border:1.5px solid var(--line);border-radius:5px;padding:4px 10px;text-decoration:none;font-weight:600;color:var(--ink)}.lk:hover{text-decoration:underline}.lk.w{border-color:var(--wos);color:var(--wos);background:var(--wosb)}.lk.s{border-color:var(--scol);color:var(--sco);background:var(--scob)}
+.jl{color:var(--wos)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin:24px 0 10px}
 .bar h2{font-family:"Source Serif 4",Georgia,serif;font-size:1.35rem;margin:0}
 .bar .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
 .bar select,.btn{padding:7px 10px;border:1.5px solid var(--line);border-radius:5px;background:var(--panel);cursor:pointer}
 .btn[aria-pressed=true]{border-color:var(--brand);background:var(--soft);color:var(--brand)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px}
 th{font-size:13px;font-weight:600;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:5}
-td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+col.k1{width:48px}col.k3{width:21%}col.k4{width:17%}col.k5{width:15%}col.k6{width:112px}
+.l1{min-height:28px;line-height:1.35;padding-top:3px}.w .l1,.s .l1{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding-top:0}
+.none{color:var(--muted);font-size:13.5px}
 tbody tr.m:hover{background:var(--hl)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .nm{font-weight:600;font-size:15.5px;line-height:1.3;text-decoration:none}.nm:hover{text-decoration:underline}
-.sub{color:var(--muted);font-size:12.5px;margin-top:3px}
+.sub{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:3px}.m .b .sub,.m .w .sub{display:flex;flex-wrap:wrap;gap:0 16px}.m .b .sub span+span{white-space:nowrap}
 .cat{font-size:13.5px;line-height:1.4}
-.more{border:0;background:none;padding:4px 0 0;color:var(--brand);cursor:pointer;font-size:13px;text-decoration:underline}
-.ix{display:inline-block;border:1.5px solid var(--brand);color:var(--brand);border-radius:4px;font-weight:600;font-size:12.5px;padding:1px 7px;margin:0 4px 4px 0}
-.ix.no{border-color:var(--line);color:var(--muted);font-weight:400}
-.q{display:inline-block;min-width:42px;text-align:center;font-weight:700;font-size:15px;border-radius:5px;padding:4px 9px}
+.more{width:88px;border:1.5px solid var(--line);border-radius:5px;background:var(--panel);padding:5px 0;color:var(--brand);cursor:pointer;font-size:13px;font-weight:600;text-align:center}.more:hover,.more[aria-expanded=true]{border-color:var(--brand)}td.e{text-align:right}
+.ix{display:inline-block;border:1.5px solid var(--wos);color:var(--wos);background:var(--wosb);border-radius:4px;font-weight:600;font-size:12.5px;padding:1px 7px;margin:0;line-height:1.55}
+.ix.no{border-color:var(--line);color:var(--muted);background:none;font-weight:400}
+.q{display:inline-block;min-width:42px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.35;border-radius:5px;padding:4px 9px}
 .Q1{color:var(--q1);background:var(--q1b)}.Q2{color:var(--q2);background:var(--q2b)}.Q3{color:var(--q3);background:var(--q3b)}.Q4{color:var(--q4);background:var(--q4b)}
-.warn{color:var(--q3)!important;font-weight:600;max-width:190px}
-.star{border:0;background:none;cursor:pointer;padding:2px;color:var(--muted);line-height:0}.star[aria-pressed=true]{color:#C58A00}.star[aria-pressed=true] path{fill:currentColor}
+.warn{color:var(--q3)!important;font-weight:600}
+.star{margin-top:2px;border:0;background:none;cursor:pointer;padding:2px;color:var(--muted);line-height:0}.star[aria-pressed=true]{color:#C58A00}.star[aria-pressed=true] path{fill:currentColor}
 tr.d td{background:var(--hl);padding-top:4px}
 .dg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;font-size:13.5px}.dg b{display:block;margin-bottom:5px}.dg ul{margin:0;padding:0;list-style:none}.dg li{padding:3px 0}.dg .q{font-size:12px;padding:1px 6px;min-width:32px;margin-right:6px}
 .empty{background:var(--panel);border:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--muted)}
@@ -74,10 +86,10 @@ footer{margin-top:36px;color:var(--muted);font-size:13px}footer .src{max-width:1
 .th{margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--panel);cursor:pointer;font-size:13px}
 @media(max-width:860px){.wrap{padding:18px 14px 80px}.two,.dg{grid-template-columns:1fr}.pick{padding:16px 14px}
 table,tbody,tr,td{display:block}thead{display:none}table{border:0;background:none}
-tr.m{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-top:10px;padding:12px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;position:relative}
+tr.m{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-top:10px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;position:relative}
 tr.d{background:var(--panel);border:1px solid var(--line);border-top:0;padding:10px 14px}
 td,tr.d td{padding:0;border:0;background:none}td.num{text-align:left}td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}
-td.a{position:absolute;right:10px;top:10px}td.b{grid-column:1/-1;padding-right:34px}td.c,td.w{grid-column:1/-1}}
+td.a{position:absolute;right:10px;top:10px}td.b{grid-column:1/-1;padding-right:34px}td.c,td.e{grid-column:1/-1}td.e{text-align:left}.l1{min-height:0}}
 @media(prefers-reduced-motion:no-preference){.opt,.tg button{transition:background .12s}}
 </style>
 </head>
@@ -101,7 +113,7 @@ td.a{position:absolute;right:10px;top:10px}td.b{grid-column:1/-1;padding-right:3
 </section>
 <div class="bar"><h2 id="cnt" aria-live="polite"></h2><div class="r">
  <button class="btn" id="mine" aria-pressed="false">Listem (0)</button><button class="btn" id="copy" hidden>Listemi kopyala</button>
- <label>Sırala <select id="so"><option value="p">Yüzdelik (en yüksek)</option><option value="c">CiteScore</option><option value="j">SJR</option><option value="n">SNIP</option><option value="a">Dergi adı</option></select></label></div></div>
+ <label>Sırala <select id="so"><option value="q">Q değeri</option><option value="a">Dergi adı</option></select></label></div></div>
 <div id="res"></div><button class="next" id="nx" hidden></button>
 <footer><div class="src" id="src"></div><div class="sig"><span><a href="https://bogazici.edu.tr" target="_blank" rel="noopener">Boğaziçi Üniversitesi</a>, Kurumsal Veri Yönetim Şube Müdürlüğü, Aralık 2026</span><a href="https://www.linkedin.com/in/vehbimesin/" target="_blank" rel="noopener">Geliştiren: Dr. Vehbi Meşin</a></div></footer>
 </div>
@@ -114,35 +126,46 @@ if(!D){$("lede").textContent="Dergi verisi yüklenemedi. Sayfayı yenileyin.";re
 const F=s=>s.replace(/[İIı]/g,"i").toLowerCase().replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ç/g,"c").normalize("NFKD").replace(/[\u0300-\u036f]/g,"");
 const IX=["SCIE","SSCI","AHCI","ESCI"],PG=50;
 // j: 0 ad,1 issn,2 eissn,3 yayınevi,4 dizin bit,5 wos kat,6 kısaltma,7 kaynak id,8 CiteScore,9 SJR,10 SNIP,11 OA,12 [[alan,yüzdelik,Q,sıra,toplam]]
+let nd=0;D.j.forEach(r=>{if(/\s*\(discontinued\)\s*$/i.test(r[0])){r[0]=r[0].replace(/\s*\(discontinued\)\s*$/i,"");r[15]=1;nd++}});
 const J=D.j.map((r,i)=>({i,r,w:r[13]||0,s:r[7]?1:0,h:F(r[0]+" "+r[1]+" "+r[2]+" "+r[1].replace("-","")+" "+r[2].replace("-","")+" "+(D.p[r[3]]||""))}));
-const fc=D.sf.map(()=>0),wc=D.wc.map(()=>0);J.forEach(j=>{if(j.r[12])j.r[12].forEach(x=>fc[x[0]]++);if(j.r[5])j.r[5].forEach(x=>wc[x]++)});
-const O=D.sf.map((f,i)=>({k:"s"+i,en:f[0],tr:f[1],n:fc[i],g:0})).concat(D.wc.map((f,i)=>({k:"w"+i,en:f[0],tr:f[1],n:wc[i],g:1}))).filter(o=>o.n);
-O.forEach(o=>o.h=F(o.tr+" "+o.en));O.sort((a,b)=>a.g-b.g||a.tr.localeCompare(b.tr,"tr"));const OK=Object.fromEntries(O.map(o=>[o.k,o]));
+D.sf.forEach(f=>f[1]=f[1].replace("(diğer)","(genel)"));
+// Aynı alanın iki veri tabanındaki adlarını tek seçenekte birleştirir (WoS kategorisi = Scopus alan kodları)
+const EQ={};`ACOUSTICS=3102|AGRONOMY=1102|ZOOLOGY=1103|ANATOMY & MORPHOLOGY=2702|ANESTHESIOLOGY=2703|ARCHAEOLOGY=3302,1204|ART=1213|AUDIOLOGY & SPEECH-LANGUAGE PATHOLOGY=3616|AUTOMATION & CONTROL SYSTEMS=2207|BIOTECHNOLOGY & APPLIED MICROBIOLOGY=2402|BUSINESS=1403|BUSINESS, FINANCE=2003|CARDIAC & CARDIOVASCULAR SYSTEMS=2705|CHEMISTRY, ANALYTICAL=1602|CHEMISTRY, INORGANIC & NUCLEAR=1604|CHEMISTRY, MULTIDISCIPLINARY=1601|CHEMISTRY, ORGANIC=1605|CHEMISTRY, PHYSICAL=1606|CLINICAL NEUROLOGY=2728|COMPUTER SCIENCE, ARTIFICIAL INTELLIGENCE=1702|COMPUTER SCIENCE, HARDWARE & ARCHITECTURE=1708|COMPUTER SCIENCE, INFORMATION SYSTEMS=1710|COMPUTER SCIENCE, INTERDISCIPLINARY APPLICATIONS=1706|COMPUTER SCIENCE, SOFTWARE ENGINEERING=1712|COMPUTER SCIENCE, THEORY & METHODS=2614|CONSTRUCTION & BUILDING TECHNOLOGY=2215|CRITICAL CARE MEDICINE=2706|DENTISTRY, ORAL SURGERY & MEDICINE=3501|DEVELOPMENT STUDIES=3303|ECONOMICS=2002|EDUCATION & EDUCATIONAL RESEARCH=3304|ENDOCRINOLOGY & METABOLISM=2712|ENERGY & FUELS=2101|ENGINEERING, AEROSPACE=2202|ENGINEERING, BIOMEDICAL=2204|ENGINEERING, CHEMICAL=1501|ENGINEERING, CIVIL=2205|ENGINEERING, ELECTRICAL & ELECTRONIC=2208|ENGINEERING, ENVIRONMENTAL=2305|ENGINEERING, GEOLOGICAL=1909|ENGINEERING, INDUSTRIAL=2209|ENGINEERING, MECHANICAL=2210|ENGINEERING, MULTIDISCIPLINARY=2201|ENGINEERING, OCEAN=2212|ENTOMOLOGY=1109|ENVIRONMENTAL SCIENCES=2301|ERGONOMICS=3307|FOOD SCIENCE & TECHNOLOGY=1106|GASTROENTEROLOGY & HEPATOLOGY=2715|GENETICS & HEREDITY=1311|GEOGRAPHY=3305|GEOSCIENCES, MULTIDISCIPLINARY=1901|HEALTH POLICY & SERVICES=2719|HOSPITALITY, LEISURE, SPORT & TOURISM=1409|HUMANITIES, MULTIDISCIPLINARY=1201|INDUSTRIAL RELATIONS & LABOR=1410|INFORMATION SCIENCE & LIBRARY SCIENCE=3309|INSTRUMENTS & INSTRUMENTATION=3105|INTEGRATIVE & COMPLEMENTARY MEDICINE=2707|LINGUISTICS=3310|LITERATURE=1208|MANAGEMENT=1408|MATERIALS SCIENCE, BIOMATERIALS=2502|MATERIALS SCIENCE, COATINGS & FILMS=2508|MATERIALS SCIENCE, MULTIDISCIPLINARY=2501|MATHEMATICS=2601|MATHEMATICS, APPLIED=2604|MEDICAL INFORMATICS=2718|MEDICAL LABORATORY TECHNOLOGY=3607|MEDICINE, GENERAL & INTERNAL=2724|METALLURGY & METALLURGICAL ENGINEERING=2506|METEOROLOGY & ATMOSPHERIC SCIENCES=1902|MULTIDISCIPLINARY SCIENCES=1000|NEUROSCIENCES=2801|NUCLEAR SCIENCE & TECHNOLOGY=2104|NURSING=2901|OPERATIONS RESEARCH & MANAGEMENT SCIENCE=1803|ORTHOPEDICS=2732|PATHOLOGY=2734|PEDIATRICS=2735|PHARMACOLOGY & PHARMACY=3004|PHYSICS, ATOMIC, MOLECULAR & CHEMICAL=3107|PHYSICS, CONDENSED MATTER=3104|PHYSICS, MATHEMATICAL=2610|PHYSICS, MULTIDISCIPLINARY=3101|PLANT SCIENCES=1110|POLITICAL SCIENCE=3320|POLYMER SCIENCE=2507|PRIMARY HEALTH CARE=2714|PSYCHIATRY=2738|PSYCHOLOGY=3201|PSYCHOLOGY, MULTIDISCIPLINARY=3201|PSYCHOLOGY, APPLIED=3202|PSYCHOLOGY, CLINICAL=3203|PSYCHOLOGY, DEVELOPMENTAL=3204|PSYCHOLOGY, EXPERIMENTAL=3205|PSYCHOLOGY, SOCIAL=3207|PUBLIC, ENVIRONMENTAL & OCCUPATIONAL HEALTH=2739|RADIOLOGY, NUCLEAR MEDICINE & MEDICAL IMAGING=2741|RELIGION=1212|REPRODUCTIVE BIOLOGY=2743|RESPIRATORY SYSTEM=2740|SOCIAL SCIENCES, INTERDISCIPLINARY=3301|SOCIOLOGY=3312|UROLOGY & NEPHROLOGY=2748|VETERINARY SCIENCES=3401|WATER RESOURCES=2312|WOMEN'S STUDIES=3318`.split("|").forEach(l=>{const p=l.split("=");EQ[p[0]]=p[1].split(",")});
+const G=[],GS={},cn=s=>F(s).replace(/&/g,"and").replace(/[^a-z]+/g," ").trim(),bt={},be={},bc={};
+D.sf.forEach((f,i)=>{const g={k:"s"+i,s:[i],w:[],tr:f[1],en:[f[0].replace(" (miscellaneous)","")]};G.push(g);bc[f[2]]=g;bt[cn(f[1])]??=g;if(!/^29/.test(f[2]))be[cn(f[0])]??=g});
+D.wc.forEach((f,i)=>{const e=EQ[f[0]],m=e?e.map(c=>bc[c]).filter(Boolean):[be[cn(f[0])]||bt[cn(f[1])]].filter(Boolean);let g=m[0];
+ if(!g)G.push(g={k:"w"+i,s:[],w:[],tr:f[1],en:[]});
+ m.slice(1).forEach(x=>{g.s.push(...x.s);g.en.push(...x.en);G.splice(G.indexOf(x),1)});if(m.length>1)g.tr=f[1];
+ g.w.push(i);g.x=(g.x||"")+" "+f[1];const t=f[0].toLowerCase().replace(/(^|[ (,\-])([a-z])/g,(a,b,c)=>b+c.toUpperCase());if(!g.en.some(n=>cn(n)==cn(t)))g.en.push(t)});
+const sg=[],wg=[];G.forEach(g=>{g.n=0;g.s.forEach(i=>sg[i]=g);g.w.forEach(i=>wg[i]=g)});
+J.forEach(j=>{const a=new Set;(j.r[12]||[]).forEach(x=>a.add(sg[x[0]]));(j.r[5]||[]).forEach(x=>a.add(wg[x]));j.g=a;a.forEach(g=>g.n++)});
+const O=G.filter(g=>g.n);O.forEach(o=>{o.en=o.en.join(" / ");o.h=F(o.tr+" "+(o.x||"")+" "+o.en)});O.sort((a,b)=>a.tr.localeCompare(b.tr,"tr"));const OK=Object.fromEntries(O.map(o=>[o.k,o]));
 const PC=J.some(j=>(j.r[12]||[]).some(x=>x[1]!=null)),CS=J.some(j=>j.r[8]!=null),SN=J.some(j=>j.r[10]!=null);
-const S={f:[],t:"",q:new Set,x:new Set,d:"",o:false,so:PC?"p":"j",n:PG,mine:false};
+const S={f:[],t:"",q:new Set,x:new Set,d:"",o:false,so:"q",n:PG,mine:false};
 let mine=new Set;try{mine=new Set(JSON.parse(localStorage.getItem("bu-dergi-listem")||"[]"))}catch(e){}
 const id=r=>r[1]||r[2]||r[0];
-$("lede").textContent=`Alanınızı seçin; Web of Science'ta yer alan ${N(D.m.wos)} ve Scopus'ta yer alan ${N(D.m.sco)} dergiyi Q değeri, dizin ve etki puanlarıyla karşılaştırın.`;
+$("lede").textContent=`Alanınızı seçin; Web of Science'ta yer alan ${N(D.m.wos)} ve Scopus'ta yer alan ${N(D.m.sco)} dergiyi Q değeri ve dizin bilgisiyle karşılaştırın.`;
 $("qn").textContent=D.m.q;
-$("src").innerHTML=`<p><b>Q değeri.</b> ${CS?"Scopus CiteScore 2025 yüzdeliğine göredir (75 ve üzeri Q1, 50–74 Q2, 25–49 Q3, 25 altı Q4).":"SCImago Journal Rank (SJR) 2025 çeyreğidir; Scopus verisiyle hesaplanır."} Bir dergi farklı alanlarda farklı Q değeri alabilir. Alan seçtiğinizde o alandaki değer, seçmediğinizde en iyi değer gösterilir. Bu değer JIF çeyreğinden (JIF Q) farklıdır; JIF Q için her derginin yanındaki JCR bağlantısını kullanın.</p>
+$("src").innerHTML=`<p><b>Q değeri.</b> ${CS?"Scopus CiteScore 2025 yüzdeliğine göredir (75 ve üzeri Q1, 50–74 Q2, 25–49 Q3, 25 altı Q4).":"SCImago Journal Rank (SJR) 2025 çeyreğidir; Scopus verisiyle hesaplanır."} Bir dergi farklı alanlarda farklı Q değeri alabilir. Alan seçtiğinizde derginin o alandaki değeri, o alanda Q değeri yoksa ya da alan seçmediyseniz en iyi değeri gösterilir. Alan listesi, Web of Science kategorileri ile Scopus alanlarının birleştirilmiş hâlidir. Bu değer JIF çeyreğinden (JIF Q) farklıdır; JIF Q için her derginin yanındaki JCR bağlantısını kullanın.</p>
 <p><b>Web of Science.</b> Liste, Clarivate Journal Citation Reports 2025'teki ${N(D.m.wos)} dergiyi esas alır. Dizin ve kategori bilgisi 22 Aralık 2026 tarihli Web of Science Core Collection listelerindendir. JCR 2025'te bulunup bu listelerde aynı adla yer almayan ${N(D.m.dropped)} dergi ile JCR 2025'ten sonra eklenen ${N(D.m.new)} dergi ayrıca işaretlenmiştir.</p>
-${D.m.old?`<p><b>Scopus kapsamı.</b> SCImago kaydında kapsamı 2023 veya öncesinde biten ${N(D.m.old)} dergi uyarıyla gösterilir; bu dergiler Scopus'tan çıkmış, kapanmış ya da ad değiştirmiş olabilir.</p>`:""}
+<p><b>Scopus kapsamı.</b> SCImago listesinde "discontinued" (taraması durdurulmuş) olarak geçen ${N(nd)} dergi ile kaydı 2023 veya öncesinde biten dergiler uyarıyla gösterilir. Yayın göndermeden önce bu dergilerin durumunu Scopus sayfasından kontrol edin.</p>
 <p><b>Kaynaklar.</b> Clarivate, Web of Science Core Collection ve Journal Citation Reports 2025. ${CS?"Elsevier, Scopus CiteScore 2025.":"SCImago, (t.y.). SJR – SCImago Journal &amp; Country Rank, scimagojr.com, Aralık 2026."} Ticari olmayan, bilgilendirme amaçlı bir araçtır. Göndermeden önce derginin güncel dizin durumunu bağlantılardan doğrulayın.</p>`;
-if(!PC)$("so").querySelector('[value=p]').remove();if(!CS)$("so").querySelector('[value=c]').remove();if(!SN)$("so").querySelector('[value=n]').remove();
-function best(j){const a=j.r[12];if(!a||!a.length)return null;const sel=S.f.filter(k=>k[0]=="s").map(k=>+k.slice(1));let c=sel.length?a.filter(x=>sel.includes(x[0])):a;if(!c.length)c=a;return c.reduce((m,x)=>(PC?x[1]>m[1]:x[2]<m[2])?x:m)}
+
+function best(j){const a=j.r[12];if(!a||!a.length)return null;const sel=S.f.flatMap(k=>OK[k].s);let c=sel.length?a.filter(x=>sel.includes(x[0])):a;if(!c.length)c=a;const pr=x=>{const g=sg[x[0]];return(j.r[5]||[]).some(w=>wg[w]==g)?0:/\(genel\)/.test(g.tr)?2:1};return c.slice().sort((x,m)=>(PC?m[1]-x[1]:x[2]-m[2])||pr(x)-pr(m))[0]}
 function base(j){const r=j.r;if(S.mine)return mine.has(id(r));
- if(S.f.length&&!S.f.some(k=>k[0]=="s"?(r[12]||[]).some(x=>x[0]==k.slice(1)):(r[5]||[]).includes(+k.slice(1))))return false;
+ if(S.f.length&&!S.f.some(k=>j.g.has(OK[k])))return false;
  if(S.t&&!F(S.t).split(/\s+/).every(w=>j.h.includes(w)))return false;return true}
 const T={q:j=>{if(!S.q.size)return true;const b=j.b;return !!b&&(S.q.has(b[2])||(S.q.has(0)&&b[1]>=90))},x:j=>!S.x.size||[...S.x].some(b=>j.r[4]&b),d:j=>!S.d||(S.d=="b"?j.w&&j.s:S.d=="w"?j.w:j.s),o:j=>!S.o||!!j.r[11]};
 const B={q:[...(PC?[[0,"Üst %10"]]:[]),[1,"Q1"],[2,"Q2"],[3,"Q3"],[4,"Q4"]],x:[[1,"SCIE"],[2,"SSCI"],[4,"AHCI"],[8,"ESCI"]],d:[["b","İkisinde de"],["w","Web of Science"],["s","Scopus"]],o:[[1,"Açık erişim"]]};
 const hit={q:(j,v)=>j.b&&(v?j.b[2]==v:j.b[1]>=90),x:(j,v)=>j.r[4]&v,d:(j,v)=>v=="b"?j.w&&j.s:v=="w"?j.w:j.s,o:j=>j.r[11]};
+const col={q:v=>"cq cq"+(v||1),x:()=>"cw",d:v=>v=="b"?"cb":v=="w"?"cw":"cs",o:()=>""};
 const on={q:v=>S.q.has(v),x:v=>S.x.has(v),d:v=>S.d==v,o:()=>S.o};
-const CO=new Intl.Collator("en",{sensitivity:"base"}),val={p:j=>j.b?j.b[1]:-1,c:j=>j.r[8]??-1,j:j=>j.r[9]??-1,n:j=>j.r[10]??-1};
+const CO=new Intl.Collator("en",{sensitivity:"base"}),val=j=>[j.b?-j.b[2]:-9,j.b&&j.b[1]!=null?j.b[1]:-1,j.r[8]??j.r[9]??-1];
 let R=[];
 function run(){const P=J.filter(base);P.forEach(j=>j.b=best(j));
- for(const k in B){const X=P.filter(j=>Object.keys(T).every(t=>t==k||T[t](j)));document.querySelector(`.tg[data-k=${k}]`).innerHTML=B[k].map(([v,l])=>`<button data-v="${v}" aria-pressed="${on[k](v)}">${l}<small>${N(X.reduce((a,j)=>a+(hit[k](j,v)?1:0),0))}</small></button>`).join("")}
+ for(const k in B){const X=P.filter(j=>Object.keys(T).every(t=>t==k||T[t](j)));document.querySelector(`.tg[data-k=${k}]`).innerHTML=B[k].map(([v,l])=>`<button class="${col[k](v)}" data-v="${v}" aria-pressed="${on[k](v)}">${l}<small>${N(X.reduce((a,j)=>a+(hit[k](j,v)?1:0),0))}</small></button>`).join("")}
  R=P.filter(j=>Object.values(T).every(t=>t(j)));
- R.sort(S.so=="a"?(a,b)=>CO.compare(a.r[0],b.r[0]):(a,b)=>val[S.so](b)-val[S.so](a)||(b.r[8]??-1)-(a.r[8]??-1)||CO.compare(a.r[0],b.r[0]));
+ R.sort(S.so=="a"?(a,b)=>CO.compare(a.r[0],b.r[0]):(a,b)=>{const x=val(a),y=val(b);return y[0]-x[0]||y[1]-x[1]||y[2]-x[2]||CO.compare(a.r[0],b.r[0])});
  $("cnt").textContent=S.mine?`Listemde ${N(R.length)} dergi`:`${N(R.length)} dergi`;$("mine").textContent=`Listem (${mine.size})`;$("mine").setAttribute("aria-pressed",S.mine);$("copy").hidden=!S.mine||!mine.size;
  $("sel").innerHTML=S.f.map(k=>`<button data-k="${k}" title="Kaldır">${E(OK[k].tr)} ✕</button>`).join("")+(S.f.length||S.t||S.q.size||S.x.size||S.d||S.o?`<button class="x" data-k="">Tümünü temizle</button>`:"");
  draw();save()}
@@ -151,23 +174,24 @@ const U={s:r=>`https://www.scopus.com/sourceid/${r[7]}`,m:r=>`https://mjl.clariv
 const A=(u,t,c)=>`<a ${c?`class="${c}"`:""} href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const X=(v,d)=>v==null?"–":v.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
 function row(j){const r=j.r,b=j.b,ix=IX.filter((_,i)=>r[4]>>i&1),st=mine.has(id(r));
- const sw=S.f.filter(k=>k[0]=="w").map(k=>+k.slice(1)).filter(i=>(r[5]||[]).includes(i)).map(i=>D.wc[i][1]),cs=[...new Set([...sw,...(b?[D.sf[b[0]][1]]:sw.length?[]:(r[5]||[]).slice(0,2).map(i=>D.wc[i][1]))])];
+ const sw=S.f.map(k=>OK[k]).filter(o=>j.g.has(o)).map(o=>o.tr),cs=[...new Set([...sw,...(b?[sg[b[0]].tr]:sw.length?[]:(r[5]||[]).slice(0,2).map(i=>wg[i].tr))])];
+ const jcr=r[6]?A(U.j(r),"JIF ve JIF Q","jl"):"";
  return `<tr class="m" data-i="${j.i}"><td class="a"><button class="star" aria-pressed="${st}" aria-label="${st?"Listemden çıkar":"Listeme ekle"}" title="${st?"Listemden çıkar":"Listeme ekle"}"><svg width="20" height="20" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.1l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></td>
- <td class="b">${A(r[7]?U.s(r):iss(r)?U.m(r):U.g(r),E(r[0]),"nm")}<div class="sub">${E(D.p[r[3]]||"")}${r[1]?`, ISSN ${r[1]}`:""}${r[2]?`, e-ISSN ${r[2]}`:""}${r[11]?" (açık erişim)":""}</div></td>
- <td class="c cat" data-l="Kategori">${cs.map(E).join("<br>")||"–"}<br><button class="more" aria-expanded="false">Tüm kategoriler ve bağlantılar</button></td>
- <td class="w" data-l="Web of Science">${j.w?ix.map(x=>`<span class="ix">${x}</span>`).join("")+(j.w==2?'<div class="sub warn">JCR 2025\'te var, güncel WoS listesinde bu adla yok. Doğrulayın.</div>':j.w==3?'<div class="sub">Yeni eklendi, JCR 2025\'te yok</div>':"")+(r[6]?`<div class="sub">${A(U.j(r),"JIF ve JIF Q (JCR)")}</div>`:""):'<span class="ix no">Taranmıyor</span>'}</td>
- <td data-l="Q değeri">${b?`<span class="q Q${b[2]}">Q${b[2]}</span>${PC?`<div class="sub">${b[1]}. yüzdelik</div>`:""}`:j.s?"–":'<span class="ix no">Scopus\'ta yok</span>'}${r[14]?`<div class="sub warn">Scopus kaydı ${r[14]} yılında bitiyor, doğrulayın</div>`:""}</td>
- ${CS?`<td class="num" data-l="CiteScore">${r[8]!=null?A(U.s(r),X(r[8],1)):"–"}</td>`:""}<td class="num" data-l="SJR">${X(r[9],3)}</td>${SN?`<td class="num" data-l="SNIP">${X(r[10],3)}</td>`:""}</tr>`}
-function det(j){const r=j.r;return `<tr class="d"><td colspan="8"><div class="dg"><div><b>Scopus alanları</b>${r[12]&&r[12].length?`<ul>${r[12].slice().sort((a,b)=>PC?b[1]-a[1]:a[2]-b[2]).map(x=>`<li><span class="q Q${x[2]}">Q${x[2]}</span>${E(D.sf[x[0]][1])}<span class="sub"> ${E(D.sf[x[0]][0])}${x[3]?`, ${N(x[3])}/${N(x[4])}. sıra`:""}${PC?`, ${x[1]}. yüzdelik`:""}</span></li>`).join("")}</ul>`:j.s?"Bu dergi için Q değeri yok.":"Scopus listesinde bulunamadı."}</div>
+ <td class="b"><div class="l1">${A(r[7]?U.s(r):iss(r)?U.m(r):U.g(r),E(r[0]),"nm")}</div><div class="sub">${[E(D.p[r[3]]||""),iss(r)?"ISSN "+iss(r):"",r[11]?"Açık erişim":""].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div></td>
+ <td class="c" data-l="Kategori">${cs.map((c,i)=>`<div class="${i?"sub":"l1"}">${E(c)}</div>`).join("")||'<div class="l1 none">Belirtilmemiş</div>'}</td>
+ <td class="w" data-l="Web of Science">${j.w?`<div class="l1">${ix.map(x=>`<span class="ix">${x}</span>`).join("")}</div><div class="sub">${jcr}${j.w==3?"<span>Yeni eklendi</span>":""}</div>${j.w==2?'<div class="sub warn">Güncel listede bu adla yok, doğrulayın</div>':""}`:'<div class="l1 none">Web of Science\'ta taranmıyor</div>'}</td>
+ <td class="s" data-l="Scopus">${j.s?`<div class="l1">${b?`<span class="q Q${b[2]}">Q${b[2]}</span>`:'<span class="none">Q değeri yok</span>'}</div>${r[15]?`<div class="sub warn">Scopus taramayı durdurmuş</div>`:r[14]?`<div class="sub warn">Kaydı ${r[14]} yılında bitiyor, doğrulayın</div>`:""}`:'<div class="l1 none">Scopus\'ta taranmıyor</div>'}</td>
+ <td class="e"><button class="more" aria-expanded="false">Ayrıntılar</button></td></tr>`}
+function det(j){const r=j.r;return `<tr class="d"><td colspan="6"><div class="dg"><div><b>Scopus alanları</b>${r[12]&&r[12].length?`<ul>${r[12].slice().sort((a,b)=>PC?b[1]-a[1]:a[2]-b[2]).map(x=>`<li><span class="q Q${x[2]}">Q${x[2]}</span>${E(D.sf[x[0]][1])}<span class="sub"> ${E(D.sf[x[0]][0])}${x[3]?`, ${N(x[3])}/${N(x[4])}. sıra`:""}${PC?`, ${x[1]}. yüzdelik`:""}</span></li>`).join("")}</ul>`:j.s?"Bu dergi için Q değeri yok.":"Scopus'ta taranmıyor."}</div>
  <div><b>Web of Science kategorileri</b>${r[5]&&r[5].length?`<ul>${r[5].map(i=>`<li>${E(D.wc[i][1])}<span class="sub"> ${E(D.wc[i][0])}</span></li>`).join("")}</ul>`:j.w?"Güncel listede kategori bilgisi yok.":"Web of Science'ta taranmıyor."}</div>
- <div><b>Derginin sayfaları</b><ul>${r[7]?`<li>${A(U.s(r),"Scopus dergi sayfası")}</li>`:""}${j.w&&iss(r)?`<li>${A(U.m(r),"Web of Science Master Journal List")}</li>`:""}${r[6]?`<li>${A(U.j(r),"JCR profili: JIF ve JIF Q")}<span class="sub"> Kampüs ağı ya da kurumsal giriş gerekir</span></li>`:""}<li>${A(U.g(r),"Derginin web sitesini ara")}</li></ul></div></div></td></tr>`}
-function draw(){const v=R.slice(0,S.n);$("res").innerHTML=v.length?`<table><thead><tr><th></th><th>Dergi</th><th>Kategori</th><th>Web of Science</th><th>Q değeri</th>${CS?'<th class="num">CiteScore</th>':""}<th class="num">SJR</th>${SN?'<th class="num">SNIP</th>':""}</tr></thead><tbody>${v.map(row).join("")}</tbody></table>`:`<div class="empty">${S.mine?"Listeniz boş. Beğendiğiniz derginin yanındaki yıldıza basarak ekleyin.":"Bu seçimlere uyan dergi yok. Bir süzgeci kaldırın ya da başka bir alan ekleyin."}</div>`;
+ <div><b>Derginin sayfaları</b><ul>${r[7]?`<li>${A(U.s(r),"Scopus dergi sayfası","lk s")}</li>`:""}${j.w&&iss(r)?`<li>${A(U.m(r),"Web of Science sayfası","lk w")}</li>`:""}${r[6]?`<li>${A(U.j(r),"JCR profili: JIF ve JIF Q","lk w")}<span class="sub"> Kampüs ağı ya da kurumsal giriş gerekir</span></li>`:""}<li>${A(U.g(r),"Derginin web sitesini ara","lk")}</li></ul></div></div></td></tr>`}
+function draw(){const v=R.slice(0,S.n);$("res").innerHTML=v.length?`<table><colgroup><col class="k1"><col><col class="k3"><col class="k4"><col class="k5"><col class="k6"></colgroup><thead><tr><th></th><th>Dergi</th><th>Kategori</th><th>Web of Science</th><th>Scopus</th><th></th></tr></thead><tbody>${v.map(row).join("")}</tbody></table>`:`<div class="empty">${S.mine?"Listeniz boş. Beğendiğiniz derginin yanındaki yıldıza basarak ekleyin.":"Bu seçimlere uyan dergi yok. Bir süzgeci kaldırın ya da başka bir alan ekleyin."}</div>`;
  $("nx").hidden=R.length<=S.n;$("nx").textContent=`Sonraki ${Math.min(PG,R.length-S.n)} dergiyi göster`}
 function go(){S.n=PG;run()}
 document.querySelectorAll(".tg").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=t.dataset.k,v=b.dataset.v;if(k=="d")S.d=S.d==v?"":v;else if(k=="o")S.o=!S.o;else S[k].has(+v)?S[k].delete(+v):S[k].add(+v);go();const n=t.querySelector(`[data-v="${v}"]`);n&&n.focus()});
 $("res").onclick=e=>{const tr=e.target.closest("tr.m");if(!tr)return;const j=J[tr.dataset.i],s=e.target.closest(".star"),m=e.target.closest(".more");
  if(s){const k=id(j.r);mine.has(k)?mine.delete(k):mine.add(k);try{localStorage.setItem("bu-dergi-listem",JSON.stringify([...mine]))}catch(x){}if(S.mine)go();else{s.setAttribute("aria-pressed",mine.has(k));$("mine").textContent=`Listem (${mine.size})`}}
- if(m){const n=tr.nextElementSibling,o=n&&n.classList.contains("d");o?n.remove():tr.insertAdjacentHTML("afterend",det(j));m.setAttribute("aria-expanded",!o);m.textContent=o?"Tüm kategoriler ve bağlantılar":"Ayrıntıyı kapat"}};
+ if(m){const n=tr.nextElementSibling,o=n&&n.classList.contains("d");o?n.remove():tr.insertAdjacentHTML("afterend",det(j));m.setAttribute("aria-expanded",!o);m.textContent=o?"Ayrıntılar":"Kapat"}};
 $("nx").onclick=()=>{S.n+=PG;draw()};$("so").onchange=e=>{S.so=e.target.value;go()};
 let tm;$("s").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{S.t=e.target.value.trim();go()},160)};
 $("mine").onclick=()=>{S.mine=!S.mine;go()};
@@ -175,16 +199,16 @@ $("copy").onclick=async()=>{const t=R.map(j=>[j.r[0],iss(j.r)?"ISSN "+iss(j.r):"
 $("sel").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k)S.f=S.f.filter(k=>k!=b.dataset.k);else{S.f=[];S.t="";$("s").value="";S.q.clear();S.x.clear();S.d="";S.o=false}go()};
 // alan seçici
 let cur=-1,L=[];function open(){const w=F($("f").value.trim()).split(/\s+/).filter(Boolean),c=o=>w.every(x=>o.h.includes(x)),sc=o=>w.length&&F(o.tr).startsWith(w[0])?0:1;
- L=O.filter(o=>!S.f.includes(o.k)&&c(o)).sort((a,b)=>a.g-b.g||sc(a)-sc(b));cur=-1;let h="",g=-1;L.forEach((o,i)=>{if(o.g!=g){g=o.g;h+=`<div class="g">${g?"Web of Science kategorileri":"Scopus alanları (Q değeri bu alana göre gösterilir)"}</div>`}h+=`<div class="opt" role="option" id="o${i}" data-i="${i}"><span>${E(o.tr)}<small>${E(o.en)}</small></span><span class="n">${N(o.n)} dergi</span></div>`});
+ L=O.filter(o=>!S.f.includes(o.k)&&c(o)).sort((a,b)=>sc(a)-sc(b));cur=-1;const h=L.map((o,i)=>`<div class="opt" role="option" id="o${i}" data-i="${i}"><span>${E(o.tr)}<small>${E(o.en)}</small></span><span class="n">${N(o.n)} dergi</span></div>`).join("");
  $("fl").innerHTML=h||`<div class="g">Eşleşen alan yok. Daha kısa ya da İngilizce bir ad deneyin.</div>`;$("fl").hidden=false;$("f").setAttribute("aria-expanded",true)}
 function shut(){$("fl").hidden=true;$("f").setAttribute("aria-expanded",false);$("f").removeAttribute("aria-activedescendant")}
 function pick(i){if(!L[i])return;S.f.push(L[i].k);S.mine=false;$("f").value="";shut();go()}
 $("f").onfocus=open;$("f").onclick=open;$("f").oninput=open;$("fl").onmousedown=e=>{e.preventDefault();const o=e.target.closest(".opt");if(o)pick(+o.dataset.i)};$("f").onblur=shut;
 $("f").onkeydown=e=>{if(e.key=="Escape")return shut();if(e.key=="Enter"){e.preventDefault();return pick(cur<0?0:cur)}if(e.key!="ArrowDown"&&e.key!="ArrowUp")return;e.preventDefault();if($("fl").hidden)open();const o=$("fl").querySelectorAll(".opt");if(!o.length)return;o[cur]&&o[cur].classList.remove("on");cur=(cur+(e.key=="ArrowDown"?1:-1)+o.length)%o.length;o[cur].classList.add("on");o[cur].scrollIntoView({block:"nearest"});$("f").setAttribute("aria-activedescendant","o"+cur)};
 // paylaşılabilir adres
-const ky=k=>k[0]=="s"?"s"+D.sf[k.slice(1)][2]:"w"+D.wc[k.slice(1)][0],yk={};O.forEach(o=>yk[ky(o.k)]=o.k);
-function save(){const p=new URLSearchParams;S.f.forEach(k=>p.append("alan",ky(k)));S.t&&p.set("ara",S.t);S.q.size&&p.set("q",[...S.q].join("."));S.x.size&&p.set("dizin",[...S.x].join("."));S.d&&p.set("vt",S.d);S.o&&p.set("oa",1);S.so!=(PC?"p":"j")&&p.set("sira",S.so);const h=p.toString();try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
-const p=new URLSearchParams(location.hash.slice(1));p.getAll("alan").forEach(a=>yk[a]&&S.f.push(yk[a]));S.t=p.get("ara")||"";$("s").value=S.t;(p.get("q")||"").split(".").filter(Boolean).forEach(v=>S.q.add(+v));(p.get("dizin")||"").split(".").filter(Boolean).forEach(v=>S.x.add(+v));if("bws".includes(p.get("vt")||"?"))S.d=p.get("vt");S.o=!!p.get("oa");if([...$("so").options].some(o=>o.value==p.get("sira")))S.so=p.get("sira");$("so").value=S.so;
+const ky=k=>k[0]=="s"?"s"+D.sf[k.slice(1)][2]:"w"+D.wc[k.slice(1)][0],yk={};O.forEach(o=>{o.s.forEach(i=>yk["s"+D.sf[i][2]]=o.k);o.w.forEach(i=>yk["w"+D.wc[i][0]]=o.k)});
+function save(){const p=new URLSearchParams;S.f.forEach(k=>p.append("alan",ky(k)));S.t&&p.set("ara",S.t);S.q.size&&p.set("q",[...S.q].join("."));S.x.size&&p.set("dizin",[...S.x].join("."));S.d&&p.set("vt",S.d);S.o&&p.set("oa",1);S.so!="q"&&p.set("sira",S.so);const h=p.toString();try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
+const p=new URLSearchParams(location.hash.slice(1));p.getAll("alan").forEach(a=>yk[a]&&!S.f.includes(yk[a])&&S.f.push(yk[a]));S.t=p.get("ara")||"";$("s").value=S.t;(p.get("q")||"").split(".").filter(Boolean).forEach(v=>S.q.add(+v));(p.get("dizin")||"").split(".").filter(Boolean).forEach(v=>S.x.add(+v));if("bws".includes(p.get("vt")||"?"))S.d=p.get("vt");S.o=!!p.get("oa");if([...$("so").options].some(o=>o.value==p.get("sira")))S.so=p.get("sira");$("so").value=S.so;
 const th=t=>{document.documentElement.dataset.theme=t;$("th").textContent=t=="dark"?"Açık tema":"Koyu tema"};try{th(localStorage.getItem("bu-tema")||"light")}catch(e){}
 $("th").onclick=()=>{const t=document.documentElement.dataset.theme=="dark"?"light":"dark";th(t);try{localStorage.setItem("bu-tema",t)}catch(e){}};
 run();
